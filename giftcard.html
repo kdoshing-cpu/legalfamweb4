@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Card Día del Padre — Legalfam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+
+@property --holo-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --navy:        #0a1628;
+  --navy-mid:    #112040;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96a;
+  --gold-pale:   #f7edd5;
+  --cream:       #fdfaf4;
+  --steel:       #2d6da4;
+  --steel-light: #4a8ec2;
+  --steel-pale:  #d4e8f7;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Lato', sans-serif;
+  overflow-x: hidden;
+  padding: 52px 20px 80px;
+}
+
+/* Confetti layer */
+#confetti-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Aurora background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: blobMove ease-in-out infinite alternate;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+.aurora-blob:nth-child(1) {
+  width: 700px; height: 700px;
+  top: -200px; left: -150px;
+  background: radial-gradient(circle, var(--steel) 0%, transparent 70%);
+  animation-duration: 18s; animation-delay: 0.5s;
+}
+.aurora-blob:nth-child(2) {
+  width: 600px; height: 600px;
+  top: 20%; right: -200px;
+  background: radial-gradient(circle, rgba(201,168,76,0.6) 0%, transparent 70%);
+  animation-duration: 14s; animation-delay: 0.8s;
+}
+.aurora-blob:nth-child(3) {
+  width: 500px; height: 500px;
+  bottom: -150px; left: 15%;
+  background: radial-gradient(circle, var(--steel-light) 0%, transparent 70%);
+  animation-duration: 22s; animation-delay: 0.3s;
+}
+@keyframes blobMove {
+  0%   { opacity: 0.13; transform: translate(0,0) scale(1);         }
+  33%  { opacity: 0.18; transform: translate(40px,-50px) scale(1.08);}
+  66%  { opacity: 0.10; transform: translate(-30px,30px) scale(0.96);}
+  100% { opacity: 0.16; transform: translate(20px,10px) scale(1.04); }
+}
+
+/* Floating particles */
+#float-wrap {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.flt {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  will-change: transform;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(-5deg) scale(0.8); opacity: 0; }
+  6%   { opacity: 0.45; }
+  88%  { opacity: 0.25; }
+  100% { transform: translateY(-110vh) rotate(20deg) scale(1.1); opacity: 0; }
+}
+
+/* Container */
+.container {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 520px;
+}
+
+/* Brand header */
+.brand-header {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeDown 0.8s ease both;
+}
+.brand-name {
+  font-weight: 300; font-size: 12px;
+  letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 9px;
+}
+.brand-rule {
+  width: 44px; height: 1px; margin: 0 auto 9px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.brand-tagline {
+  font-size: 10px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: rgba(201,168,76,0.38);
+}
+
+/* --- BIGOTE SVG HERO --- */
+.mustache-hero {
+  display: flex; justify-content: center;
+  width: 300px; margin: 0 auto 12px;
+  animation: floatBob 4s ease-in-out infinite, fadeDown 1s ease 0.2s both;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.mustache-hero svg {
+  width: 100%;
+  filter:
+    drop-shadow(0 0 18px rgba(201,168,76,0.45))
+    drop-shadow(0 6px 16px rgba(0,0,0,0.55));
+}
+@keyframes floatBob {
+  0%,100% { transform: translateY(0)    rotate(-1.2deg); }
+  50%      { transform: translateY(-12px) rotate(1.2deg);  }
+}
+.mustache-hero.wiggle {
+  animation: wiggle 0.5s ease both;
+}
+@keyframes wiggle {
+  0%   { transform: rotate(0deg)    scale(1); }
+  20%  { transform: rotate(-10deg)  scale(1.12); }
+  40%  { transform: rotate(10deg)   scale(1.14); }
+  60%  { transform: rotate(-6deg)   scale(1.1); }
+  80%  { transform: rotate(4deg)    scale(1.06); }
+  100% { transform: rotate(0deg)    scale(1); }
+}
+
+/* Title */
+.main-title {
+  text-align: center; margin-bottom: 8px;
+  animation: fadeDown 0.95s ease 0.3s both;
+}
+.main-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 9vw, 56px);
+  font-weight: 700; color: var(--cream); line-height: 1.1;
+  display: inline-block; position: relative;
+}
+.main-title h1 .gold-word { color: var(--gold); }
+
+/* Title sweep shimmer */
+.main-title h1::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg,
+    transparent 0%, transparent 30%,
+    var(--gold-light) 50%,
+    transparent 70%, transparent 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: sweepTitle 5s ease-in-out infinite 1.5s;
+}
+@keyframes sweepTitle {
+  0%,100% { background-position: -250% center; opacity: 0; }
+  40%,60% { background-position: 250% center; opacity: 1; }
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 16px;
+  color: rgba(253,250,244,0.52);
+  margin-bottom: 18px;
+  animation: fadeDown 0.95s ease 0.4s both;
+}
+
+/* Date badge */
+.date-badge {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 36px;
+  animation: fadeDown 0.95s ease 0.45s both;
+}
+.date-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(74,142,194,0.5));
+}
+.date-line.r { background: linear-gradient(270deg, transparent, rgba(74,142,194,0.5)); }
+.date-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 14px;
+  color: var(--steel-light); white-space: nowrap;
+}
+
+/* Intro */
+.intro-text {
+  text-align: center; font-size: 14px; line-height: 1.85;
+  color: rgba(253,250,244,0.65); max-width: 390px;
+  margin: 0 auto 48px;
+  animation: fadeDown 0.95s ease 0.5s both;
+}
+.intro-text strong { color: var(--gold); font-weight: 700; }
+
+/* --- CARDS --- */
+.cards-wrap { display: flex; flex-direction: column; gap: 28px; margin-bottom: 40px; }
+
+.gift-card {
+  border-radius: 22px; overflow: visible;
+  position: relative; isolation: isolate;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease, box-shadow 0.25s ease;
+  cursor: default;
+  animation: slideUp 1s ease both;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.52);
+}
+.gift-card:nth-child(1) { animation-delay: 0.55s; }
+.gift-card:nth-child(2) { animation-delay: 0.7s;  }
+
+/* Spinning holographic border */
+.gift-card::before {
+  content: '';
+  position: absolute; inset: -2.5px;
+  border-radius: 25px;
+  background: conic-gradient(
+    from var(--holo-angle),
+    var(--gold)        0deg,
+    var(--steel-light) 72deg,
+    #fff               108deg,
+    var(--gold-light)  144deg,
+    var(--steel)       216deg,
+    rgba(255,200,80,.6) 288deg,
+    var(--gold)        360deg
+  );
+  z-index: -1;
+  animation: spinHolo 4s linear infinite;
+}
+.gift-card:nth-child(2)::before {
+  animation-direction: reverse;
+  animation-duration: 5.5s;
+}
+@keyframes spinHolo { to { --holo-angle: 360deg; } }
+
+/* Card inner wrapper (clips content, separate from outer border) */
+.card-inner { border-radius: 20px; overflow: hidden; }
+
+/* Holographic foil (follows mouse) */
+.holo-foil {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255,255,255,0.22) 0%,
+    rgba(201,168,76,0.14)  25%,
+    rgba(74,142,194,0.10)  50%,
+    transparent 68%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0; transition: opacity 0.35s;
+  pointer-events: none; z-index: 30;
+}
+.gift-card:hover .holo-foil { opacity: 1; }
+
+/* Card header */
+.card-hd {
+  padding: 30px 28px 22px;
+  background: linear-gradient(145deg, #0f2240 0%, #1a3560 100%);
+  position: relative; overflow: hidden;
+}
+.card-hd::before {
+  content: '';
+  position: absolute;
+  top: -70px; right: -70px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.06);
+  pointer-events: none;
+}
+.card-hd::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+}
+.card-hd.s::after {
+  background: linear-gradient(90deg, transparent, var(--steel-light) 40%, var(--steel-light) 60%, transparent);
+}
+
+.card-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.32);
+  border-radius: 100px; padding: 3px 12px; margin-bottom: 14px;
+}
+.card-pill span { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.card-pill .dot  { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.card-hd.s .card-pill { background: rgba(74,142,194,0.12); border-color: rgba(74,142,194,0.32); }
+.card-hd.s .card-pill span, .card-hd.s .card-pill .dot { color: var(--steel-light); background: var(--steel-light); }
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--cream); line-height: 1.2; margin-bottom: 5px;
+}
+.card-title em { font-style: italic; color: var(--gold); }
+.card-hd.s .card-title em { color: var(--steel-light); }
+.card-sub { font-size: 12.5px; color: rgba(253,250,244,0.48); }
+
+/* Card body */
+.card-bd {
+  padding: 24px 28px 26px;
+  background: linear-gradient(160deg, #fdfaf4 0%, #f0e8d2 100%);
+}
+.card-bd.s { background: linear-gradient(160deg, #d4e8f7 0%, #b8d6f0 100%); }
+
+.incl-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(10,22,40,0.48); font-weight: 700; margin-bottom: 10px;
+}
+.incl-list { list-style: none; margin-bottom: 20px; }
+.incl-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--navy-mid);
+  line-height: 1.6; margin-bottom: 7px;
+}
+.incl-list li::before {
+  content: '✦'; color: var(--gold); font-size: 9px; margin-top: 3px; flex-shrink: 0;
+}
+.card-bd.s .incl-list li { color: #0d2a45; }
+.card-bd.s .incl-list li::before { color: var(--steel); }
+
+.price-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding-top: 16px; border-top: 1px solid rgba(10,22,40,0.11);
+}
+.card-bd.s .price-row { border-top-color: rgba(13,42,69,0.14); }
+
+.price-lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(10,22,40,0.42); margin-bottom: 4px; }
+.price-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1;
+}
+.price-val sup { font-size: 15px; vertical-align: super; font-weight: 400; }
+.price-val sub { font-size: 13px; font-weight: 300; color: rgba(10,22,40,0.42); }
+.card-bd.s .price-val { color: #0d2a45; }
+
+.price-tag {
+  background: var(--navy); color: var(--gold);
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 13px; border-radius: 100px; font-weight: 700;
+}
+.card-bd.s .price-tag { background: var(--steel); color: #fff; }
+
+/* Validity */
+.validity {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 100px; padding: 10px 24px; margin-bottom: 40px;
+  animation: fadeDown 1s ease 0.8s both;
+}
+.validity-txt { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(201,168,76,0.68); }
+
+/* CTA */
+.cta-section { text-align: center; animation: fadeDown 1s ease 0.9s both; }
+.cta-headline { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--cream); margin-bottom: 8px; }
+.cta-sub { font-size: 13.5px; color: rgba(253,250,244,0.5); margin-bottom: 28px; line-height: 1.75; }
+.cta-kw { font-family: 'Playfair Display', serif; font-style: italic; color: var(--steel-light); font-weight: 700; font-size: 16px; }
+
+.btn-wrap { display: inline-block; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--navy); font-weight: 700; font-size: 14px;
+  letter-spacing: 1px; text-transform: uppercase;
+  border: none; border-radius: 100px; padding: 17px 38px;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.42);
+  position: relative; overflow: hidden;
+}
+.cta-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: btnShimmer 2.5s ease-in-out infinite 2s;
+  pointer-events: none;
+}
+@keyframes btnShimmer {
+  0%,100% { background-position: -200% center; }
+  50%      { background-position:  200% center; }
+}
+.btn-icon { font-size: 18px; }
+.cta-note { font-size: 11px; color: rgba(253,250,244,0.28); margin-top: 16px; }
+
+/* Footer */
+.footer { text-align: center; margin-top: 52px; animation: fadeDown 1s ease 1.05s both; }
+.footer-rule { width: 36px; height: 1px; margin: 0 auto 12px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.footer-txt { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(201,168,76,0.32); }
+
+/* Animations */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .card-hd { padding: 24px 18px 18px; }
+  .card-bd { padding: 18px 18px 22px; }
+  .price-val { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="aurora">
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+</div>
+<div id="float-wrap"></div>
+
+<div class="container">
+
+  <!-- Marca -->
+  <div class="brand-header">
+    <div class="brand-name">Legalfam</div>
+    <div class="brand-rule"></div>
+    <div class="brand-tagline">Derecho de Familia &amp; Infancia</div>
+  </div>
+
+  <!-- BIGOTE HERO -->
+  <div class="mustache-hero" id="mustache-hero" title="¡Toca el bigote!">
+    <svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg" aria-label="Bigote Día del Padre">
+      <defs>
+        <!-- Gradiente dorado principal -->
+        <linearGradient id="gd" x1="0%" y1="0%" x2="100%" y2="80%">
+          <stop offset="0%"   stop-color="#8a6520"/>
+          <stop offset="25%"  stop-color="#c9a84c"/>
+          <stop offset="55%"  stop-color="#e8c96a"/>
+          <stop offset="80%"  stop-color="#c9a84c"/>
+          <stop offset="100%" stop-color="#a07830"/>
+        </linearGradient>
+        <!-- Gradiente de brillo animado (shimmer) -->
+        <linearGradient id="shim" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="0" y2="0">
+          <stop offset="0%"   stop-color="rgba(255,255,255,0)"/>
+          <stop offset="45%"  stop-color="rgba(255,255,255,0)"/>
+          <stop offset="50%"  stop-color="rgba(255,255,255,0.42)"/>
+          <stop offset="55%"  stop-color="rgba(255,255,255,0)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          <animate attributeName="x1" values="-300;350;-300" dur="2.8s" repeatCount="indefinite" begin="1.5s"/>
+          <animate attributeName="x2" values="0;650;0"       dur="2.8s" repeatCount="indefinite" begin="1.5s"/>
+        </linearGradient>
+        <!-- Sombra interna suave -->
+        <filter id="mglow" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur"/>
+          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+      </defs>
+
+      <!-- Ala izquierda del bigote -->
+      <path d="
+        M 150,55
+        C 140,34 106,18 72,28
+        C 46,36 28,56 36,72
+        C 44,86 70,82 92,68
+        C 112,56 128,50 146,53
+        Z
+      " fill="url(#gd)" filter="url(#mglow)"/>
+
+      <!-- Ala derecha del bigote (espejo) -->
+      <path d="
+        M 150,55
+        C 160,34 194,18 228,28
+        C 254,36 272,56 264,72
+        C 256,86 230,82 208,68
+        C 188,56 172,50 154,53
+        Z
+      " fill="url(#gd)" filter="url(#mglow)"/>
+
+      <!-- Guia izquierda del bigote (handlebar) -->
+      <path d="M 36,72 C 18,62 6,42 16,26 C 22,14 36,14 42,26"
+            fill="none" stroke="url(#gd)" stroke-width="15"
+            stroke-linecap="round" filter="url(#mglow)"/>
+
+      <!-- Guia derecha del bigote (handlebar) -->
+      <path d="M 264,72 C 282,62 294,42 284,26 C 278,14 264,14 258,26"
+            fill="none" stroke="url(#gd)" stroke-width="15"
+            stroke-linecap="round" filter="url(#mglow)"/>
+
+      <!-- Hendidura central (filtrum) -->
+      <ellipse cx="150" cy="50" rx="7" ry="5" fill="rgba(8,16,30,0.28)"/>
+
+      <!-- Brillo shimmer sobre ala izquierda -->
+      <path d="
+        M 150,55 C 140,34 106,18 72,28 C 46,36 28,56 36,72 C 44,86 70,82 92,68 C 112,56 128,50 146,53 Z
+      " fill="url(#shim)" opacity="0.75"/>
+
+      <!-- Brillo shimmer sobre ala derecha -->
+      <path d="
+        M 150,55 C 160,34 194,18 228,28 C 254,36 272,56 264,72 C 256,86 230,82 208,68 C 188,56 172,50 154,53 Z
+      " fill="url(#shim)" opacity="0.75"/>
+
+      <!-- Highlight superior (realce permanente) -->
+      <path d="
+        M 150,52 C 142,36 118,24 92,32 C 80,36 70,44 74,52
+        C 90,40 114,32 134,40 L 150,42
+        L 166,40 C 186,32 210,40 226,52
+        C 230,44 220,36 208,32 C 182,24 158,36 150,52 Z
+      " fill="rgba(255,255,255,0.07)"/>
+    </svg>
+  </div>
+
+  <!-- Titulo -->
+  <div class="main-title">
+    <h1 data-text="Día del Padre">Día del <span class="gold-word">Padre</span></h1>
+  </div>
+  <p class="subtitle">El mejor regalo es tener a alguien en tu esquina.</p>
+
+  <!-- Fecha -->
+  <div class="date-badge">
+    <div class="date-line"></div>
+    <div class="date-text">21 de junio · 2026</div>
+    <div class="date-line r"></div>
+  </div>
+
+  <!-- Texto intro -->
+  <p class="intro-text">
+    Porque hay papás que dan la pelea por sus hijos <strong>todos los días</strong>.
+    Regálale acompañamiento legal real, de quienes conocen cada etapa del proceso familiar.
+  </p>
+
+  <!-- Tarjetas -->
+  <div class="cards-wrap">
+
+    <!-- Tarjeta 1: Fundador -->
+    <div class="gift-card" id="card1">
+      <div class="holo-foil" id="foil1"></div>
+      <div class="card-inner">
+        <div class="card-hd">
+          <div class="card-pill"><div class="dot"></div><span>Gift Card</span><div class="dot"></div></div>
+          <div class="card-title">Sesión <em>Fundador</em></div>
+          <div class="card-sub">Con Bryan Véliz · Abogado Director</div>
+        </div>
+        <div class="card-bd">
+          <div class="incl-label">Incluye</div>
+          <ul class="incl-list">
+            <li>Consulta personal con el abogado director</li>
+            <li>Diagnóstico de tu situación jurídica familiar</li>
+            <li>Estrategia legal adaptada a tu caso</li>
+
+          </ul>
+          <div class="price-row">
+            <div>
+              <div class="price-lbl">Valor Gift Card</div>
+              <div class="price-val"><sup>$</sup>49.990<sub> CLP</sub></div>
+            </div>
+            <div class="price-tag">Fundador</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Equipo -->
+    <div class="gift-card" id="card2">
+      <div class="holo-foil" id="foil2"></div>
+      <div class="card-inner">
+        <div class="card-hd s">
+          <div class="card-pill"><div class="dot"></div><span>Gift Card</span><div class="dot"></div></div>
+          <div class="card-title">Sesión <em>Equipo</em></div>
+          <div class="card-sub">Con Sara, Rocío o Catalina · Legalfam</div>
+        </div>
+        <div class="card-bd s">
+          <div class="incl-label">Incluye</div>
+          <ul class="incl-list">
+            <li>Consulta con abogadas especializadas en familia</li>
+            <li>Revisión de tu situación y opciones legales</li>
+            <li>Orientación práctica y cercana para tu caso</li>
+            <li>Seguimiento inicial y respuesta de dudas</li>
+          </ul>
+          <div class="price-row">
+            <div>
+              <div class="price-lbl">Valor Gift Card</div>
+              <div class="price-val"><sup>$</sup>29.990<sub> CLP</sub></div>
+            </div>
+            <div class="price-tag">Equipo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Vigencia -->
+  <div class="validity">
+    <span>🎁</span>
+    <span class="validity-txt">Válida hasta el 21 de junio · Día del Padre 2026</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p class="cta-headline">¿Cómo obtenerla?</p>
+    <p class="cta-sub">
+      Escribe la palabra <span class="cta-kw">PAPÁ</span> al DM de
+      <strong style="color:var(--cream)">@legalfam.cl</strong><br>
+      y te explicamos cómo regalársela a tu papá.
+    </p>
+    <div class="btn-wrap" id="btn-wrap">
+      <a class="cta-btn" id="cta-btn"
+         href="https://ig.me/m/legalfam.cl"
+         target="_blank" rel="noopener">
+        <span class="btn-icon">💬</span>
+        Escribir PAPÁ al DM
+      </a>
+    </div>
+    <p class="cta-note">También por WhatsApp · Cobertura nacional</p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-rule"></div>
+    <div class="footer-txt">Legalfam · legalfam.cl</div>
+  </div>
+
+</div>
+
+<script>
+/* 1. CONFETTI BURST - explota al cargar (bigotes + estrellas) */
+(function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W = canvas.width  = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+
+  const emojis  = ['🎩', '⭐', '🎁', '✨', '🥃'];
+  const golds   = ['#c9a84c','#e8c96a','#f0d878','#a07828','#f7edd5'];
+  const parts   = [];
+  const cx = W / 2;
+  const cy = H * 0.38; // cerca del bigote
+
+  for (let i = 0; i < 80; i++) {
+    const angle = (Math.PI * 2 * i / 80) + (Math.random() - 0.5) * 0.5;
+    const spd   = 5 + Math.random() * 9;
+    const isEmj = Math.random() > 0.45;
+    parts.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * spd,
+      vy: Math.sin(angle) * spd - Math.random() * 5,
+      rot: Math.random() * 360,
+      rotS: (Math.random() - 0.5) * 14,
+      size: 10 + Math.random() * 18,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      color: golds[Math.floor(Math.random() * golds.length)],
+      isEmj,
+      life: 1,
+      decay: 0.007 + Math.random() * 0.009,
+      gravity: 0.14 + Math.random() * 0.08
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    let alive = false;
+    parts.forEach(p => {
+      p.x  += p.vx; p.vx *= 0.99;
+      p.y  += p.vy; p.vy += p.gravity;
+      p.rot += p.rotS;
+      p.life -= p.decay;
+      if (p.life <= 0) return;
+      alive = true;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      if (p.isEmj) {
+        ctx.font = p.size + 'px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, 0, 0);
+      } else {
+        ctx.fillStyle = p.color;
+        const s = p.size * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(0, -s); ctx.lineTo(s * .55, 0);
+        ctx.lineTo(0,  s); ctx.lineTo(-s * .55, 0);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    });
+    if (alive) requestAnimationFrame(tick);
+    else { canvas.style.display = 'none'; }
+  }
+  setTimeout(tick, 350);
+})();
+
+
+/* 2. PARTICULAS FLOTANTES - bigotes y estrellas ascienden */
+(function floaters() {
+  const wrap  = document.getElementById('float-wrap');
+  const chars = ['🎩','⭐','✨','🎁','👔'];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('span');
+    el.className = 'flt';
+    el.textContent = chars[i % chars.length];
+    el.style.left              = (4 + Math.random() * 92) + '%';
+    el.style.fontSize          = (11 + Math.random() * 16) + 'px';
+    el.style.animationDuration = (16 + Math.random() * 16) + 's';
+    el.style.animationDelay    = (Math.random() * 22) + 's';
+    wrap.appendChild(el);
+  }
+})();
+
+
+/* 3. TARJETAS HOLOGRAFICAS - tilt 3D + foil sigue al cursor */
+['card1','card2'].forEach((id, i) => {
+  const card = document.getElementById(id);
+  const foil = document.getElementById('foil' + (i + 1));
+  if (!card) return;
+
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const x  = (e.clientX - r.left)  / r.width;
+    const y  = (e.clientY - r.top)   / r.height;
+    const tX = (y - 0.5) * -18;
+    const tY = (x - 0.5) *  18;
+
+    card.style.transform  = `perspective(900px) rotateX(${tX}deg) rotateY(${tY}deg) translateZ(16px)`;
+    card.style.boxShadow  = `${-tY/1.8}px ${tX/1.8}px 60px rgba(0,0,0,0.58),
+                             0 0 35px rgba(201,168,76,0.18)`;
+    if (foil) {
+      foil.style.setProperty('--mx', (x * 100) + '%');
+      foil.style.setProperty('--my', (y * 100) + '%');
+    }
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+    card.style.boxShadow = '0 22px 60px rgba(0,0,0,0.52)';
+  });
+
+  // Touch tilt (mobile)
+  card.addEventListener('touchmove', e => {
+    const touch = e.touches[0];
+    const r  = card.getBoundingClientRect();
+    const x  = (touch.clientX - r.left) / r.width;
+    const y  = (touch.clientY - r.top)  / r.height;
+    const tX = (y - 0.5) * -10;
+    const tY = (x - 0.5) *  10;
+    card.style.transform = `perspective(900px) rotateX(${tX}deg) rotateY(${tY}deg) translateZ(8px)`;
+  }, { passive: true });
+  card.addEventListener('touchend', () => {
+    card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
+  });
+});
+
+
+/* 4. BOTON MAGNETICO - sigue al cursor en su zona */
+(function magneticBtn() {
+  const wrap = document.getElementById('btn-wrap');
+  const btn  = document.getElementById('cta-btn');
+  if (!wrap || !btn) return;
+
+  wrap.addEventListener('mousemove', e => {
+    const r  = wrap.getBoundingClientRect();
+    const x  = e.clientX - r.left - r.width  / 2;
+    const y  = e.clientY - r.top  - r.height / 2;
+    btn.style.transform  = `translate(${x * 0.28}px, ${y * 0.28}px) scale(1.05)`;
+    btn.style.boxShadow  = '0 18px 44px rgba(201,168,76,0.6)';
+  });
+  wrap.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0,0) scale(1)';
+    btn.style.boxShadow = '0 8px 30px rgba(201,168,76,0.42)';
+  });
+})();
+
+
+/* 5. BIGOTE INTERACTIVO - clic: wiggle + mini-confetti */
+(function mustacheClick() {
+  const hero = document.getElementById('mustache-hero');
+  if (!hero) return;
+
+  hero.addEventListener('click', () => {
+    // Wiggle animation
+    hero.style.animation = 'none';
+    hero.offsetHeight; // reflow
+    hero.style.animation = 'wiggle 0.55s ease both, floatBob 4s ease-in-out 0.55s infinite';
+
+    // Mini confetti burst desde el bigote
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const rect = hero.getBoundingClientRect();
+    const cx   = rect.left + rect.width  / 2;
+    const cy   = rect.top  + rect.height / 2;
+
+    const mini = [];
+    const emj2 = ['🎩','⭐','✨'];
+    for (let i = 0; i < 30; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = 3 + Math.random() * 6;
+      mini.push({
+        x: cx, y: cy,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3,
+        emoji: emj2[Math.floor(Math.random() * emj2.length)],
+        size: 12 + Math.random() * 10,
+        life: 1, decay: 0.022, gravity: 0.18
+      });
+    }
+
+    function miniTick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      mini.forEach(p => {
+        p.x += p.vx; p.vx *= 0.97;
+        p.y += p.vy; p.vy += p.gravity;
+        p.life -= p.decay;
+        if (p.life <= 0) return;
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.font = p.size + 'px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, p.x, p.y);
+        ctx.restore();
+      });
+      if (alive) requestAnimationFrame(miniTick);
+      else canvas.style.display = 'none';
+    }
+    miniTick();
+  });
+})();
+</script>
+</body>
+</html>
